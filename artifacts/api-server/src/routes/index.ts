@@ -5,6 +5,7 @@ import walletRouter from "./wallet.js";
 import casinoRouter from "./casino.js";
 import lotteryRouter from "./lottery.js";
 import adminRouter from "./admin.js";
+import liveRouter from "./live.js";
 
 const router: IRouter = Router();
 
@@ -14,6 +15,7 @@ router.use(walletRouter);
 router.use(casinoRouter);
 router.use(lotteryRouter);
 router.use(adminRouter);
+router.use(liveRouter);
 
 // API documentation root
 router.get("/", (_req, res) => {
@@ -22,25 +24,6 @@ router.get("/", (_req, res) => {
     version: "1.0.0",
     description: "Full-featured API for 13 casino games and 30 lottery games with admin controls",
     authentication: "Bearer token (apiKey from /api/auth/register or /api/auth/login)",
-    admin: {
-      note: "Admin key is logged on server startup. Pass via X-Admin-Key header.",
-      endpoints: {
-        "POST /api/admin/auth": "Verify admin key",
-        "GET /api/admin/status": "Full dashboard status [admin]",
-        "POST /api/admin/mode": "Set global result mode [admin]",
-        "POST /api/admin/mode/:gameSlug": "Set per-game mode override [admin]",
-        "DELETE /api/admin/mode/:gameSlug": "Reset per-game mode [admin]",
-        "POST /api/admin/lottery/:slug/force": "Force next lottery result [admin]",
-        "DELETE /api/admin/lottery/:slug/force": "Clear forced lottery result [admin]",
-        "POST /api/admin/casino/:slug/override": "Set next casino play override [admin]",
-        "DELETE /api/admin/casino/:slug/override": "Clear casino override [admin]",
-        "GET /api/admin/users": "List all users [admin]",
-        "POST /api/admin/users/:id/balance": "Set user balance [admin]",
-        "GET /api/admin/bets": "Live bet feed [admin]",
-        "GET /api/admin/rounds": "Lottery rounds [admin]",
-        "GET /api/admin/games": "All games with modes [admin]",
-      },
-    },
     endpoints: {
       auth: {
         "POST /api/auth/register": "Register a new user — returns apiKey",
@@ -89,6 +72,9 @@ router.get("/", (_req, res) => {
         "GET /api/lottery/:slug/my-bets": "My bets for this game [auth]",
         "GET /api/lottery/my-bets": "All my lottery bets [auth]",
         "GET /api/lottery/:slug/rounds/:roundId": "Get specific round",
+      },
+      live: {
+        "GET /api/live": "Live snapshot of all 30 lottery rounds + recent casino results — no auth, poll freely",
       },
     },
   });
