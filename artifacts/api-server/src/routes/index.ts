@@ -74,7 +74,8 @@ router.get("/", (_req, res) => {
         "GET /api/lottery/:slug/rounds/:roundId": "Get specific round",
       },
       live: {
-        "GET /api/live": "Live snapshot of all 30 lottery rounds + recent casino results — no auth, poll freely",
+        "GET /api/live": "Full snapshot of all 30 lottery rounds + all 13 casino games — no auth",
+        "GET /api/live/:slug": "Individual game live data (lottery or casino) — supports hyphens or underscores, e.g. /api/live/wingo-30s or /api/live/wingo_30s",
       },
     },
   });
